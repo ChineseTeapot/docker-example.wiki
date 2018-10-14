@@ -19,7 +19,6 @@ You can use this project to quick start your docker image project with the follo
 - Unzip the template
 ```bash
 unzip docker-example-[version].zip -d [project]
-cd [project]/
 ```
 
 ### Prepare your repo
