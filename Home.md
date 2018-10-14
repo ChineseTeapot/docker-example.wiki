@@ -33,20 +33,10 @@ git push -u origin master
 ```
 Replace the key words `OWNER` and `REPO` with your github user and project.
 
-### Specify develop build usage
+### Specify develop local build usage
 
-- specify the `owner` and `repo`
 In file `Makefile` and `deplyment/temp.env`, modify the value of variables `OWNER` and `REPO` to your github user and project.
 
-
-- specify the docker hub account info
-  * `travis login`
-  * `travis enable`
-  * Change `.env` by setting `DOCKER_USER` and `DOCKER_PASS`
-  * `./set_docker_account`
-
-- specify the github account info
-  gihub account and dockerhub account
 
 Till now, you can validate by
 
@@ -63,6 +53,16 @@ Till now, you can validate by
 ### Write the image dockerfile and the image deployment
 
 ### Travis build
+
+- specify the docker hub account info
+  * `travis login`
+  * `travis enable`
+  * Change `.env` by setting `DOCKER_USER` and `DOCKER_PASS`
+  * `./set_docker_account`
+
+- specify the github account info
+  gihub account and dockerhub account
+
 - Push code to remote branch develop or master :
     - Build image
     - Push the image to docker hub and tag it with branch name
