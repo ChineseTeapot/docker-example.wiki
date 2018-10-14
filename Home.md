@@ -36,8 +36,8 @@ Replace the key words `OWNER` and `REPO` with your github user and project.
 ### Specify develop build usage
 
 - specify the `owner` and `repo`
-  * In file `Makefile` and `deplyment/temp.env`, modify the value of variables `OWNER` and `REPO` to your github user and project.
-  * In `.travis.yml`, modify ${REPO} by the name of your repo
+In file `Makefile` and `deplyment/temp.env`, modify the value of variables `OWNER` and `REPO` to your github user and project.
+
 
 - specify the docker hub account info
   * `travis login`
