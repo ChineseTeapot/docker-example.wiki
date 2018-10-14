@@ -18,28 +18,21 @@ You can use this project to quick start your docker image project with the follo
 - Select the latest release and click to download
 - Unzip the template
 ```bash
-$ unzip docker-example-[version].zip
-$ cd docker-example/
-$ md5sum -c docker-example-[version].md5
+unzip docker-example-[version].zip -d [project]
+cd [project]/
 ```
 
 ### Prepare your repo
-- rename the directory
-    ```bash
-    $ mv docker-example [project]
-    $ cd [project]/
-    $ rm docker-example-[version].md5
-    ```
-- init git 
-    ```bash
-    $ cd [project]/
-    $ git init
-    $ git add -A
-    $ git commit -m "add docker image template"
-    $ git remote add origin https://github.com/OWNER/REPO.git
-    $ git push -u origin master
-    ```
-    Replace the key words `OWNER` and `REPO` with your github user and project.
+
+```bash
+cd [project]/
+git init
+git add -A
+git commit -m "add docker image template"
+git remote add origin https://github.com/OWNER/REPO.git
+git push -u origin master
+```
+Replace the key words `OWNER` and `REPO` with your github user and project.
 
 ### Specify develop build usage
 
