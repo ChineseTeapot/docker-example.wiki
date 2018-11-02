@@ -1,6 +1,6 @@
 # docker example 
 
-This is a template for docker image and its deplyment (using docker compose) for armv6 and x86. 
+This is a template for docker image and its deplyment (using docker compose) for armv6 and x86. It contains:
 - Dockerfile template for image.
 - Docker compose file template for deployment.
 - gitbook template for github page.
@@ -21,8 +21,7 @@ You can use this project to quick start your docker image project with the follo
 unzip docker-example-[version].zip -d [project]
 ```
 
-### Prepare your repo
-
+### Init git
 ```bash
 cd [project]/
 git init
@@ -31,12 +30,42 @@ git commit -m "add docker image template"
 git remote add origin https://github.com/OWNER/REPO.git
 git push -u origin master
 ```
-Replace the key words `OWNER` and `REPO` with your github user and project.
+
+### Set the `OWNER` and `REPO` with your github user and project
+```bash
+./set_owner_repo [OWNER] [REPO]
+```
+
+### Set dockerhub account
+```bash
+vim .env
+```
+Modify the `DOCKER_USER` and `DOCKER_PASS` with your docker account information.
+```bash
+./set_docker_account
+```
+
+### Set github release api key
+Go to github and get a token.
+```bash
+./set_release_api_key [token]
+```
+Modify the indentation like below:
+```yaml
+- provider: releases
+  prerelease: true
+  skip_cleanup: true
+  file_glob: true
+  api_key:
+    secure: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  file: "./*.zip"
+  on:
+    tags: true
+    repo: [OWNER]/[REPO]
+    all_branches: true
+```
 
 ### Specify develop local build usage
-
-In file `Makefile` and `deplyment/temp.env`, modify the value of variables `OWNER` and `REPO` to your github user and project.
-
 
 Till now, you can validate by
 
