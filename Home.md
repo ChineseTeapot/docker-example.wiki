@@ -1,6 +1,6 @@
 # docker example 
 
-This is a template for docker image and its deplyment (using docker compose) for armv6 and x86. It contains:
+This is a template for docker image and its deployment (using docker compose) for armv6 and x86. It contains:
 - Dockerfile template for image.
 - Docker compose file template for deployment.
 - gitbook template for github page.
