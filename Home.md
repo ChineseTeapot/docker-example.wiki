@@ -22,6 +22,7 @@ unzip docker-example-[version].zip -d [project]
 ```
 
 ### Init git
+Make a new repository in Github before git push
 ```bash
 cd [project]/
 git init
@@ -36,21 +37,44 @@ git push -u origin master
 ./set_owner_repo [OWNER] [REPO]
 ```
 
-### Set dockerhub account
-```bash
-vim .env
-```
-Modify the `DOCKER_USER` and `DOCKER_PASS` with your docker account information.
-```bash
-./set_docker_account
-```
+### Specify develop local build usage
 
-### Set github release api key
-Go to github and get a token.
+Till now, you can validate by
+
+* Local build process
+  - Create docker image by `make mk-image ARCH=x86` or `make mk-image ARCH=armv6`. Test result with `docker images`.
+
+  - Create gitbook by `make mk-book`, a docs folder will be generated
+  - Create deployment by `make mk-deployment VERSION=0.1.0`, 2 zip packages will be generated according to your repository name and version.
+
+* Local clean process
+  - Delete docker image by `make clean-image ARCH=x86` or `make clean-image ARCH=armv6`
+  - Delete gitbook result by `make clean-book`
+  - Delete deployment result by `make clean-deployment VERSION=0.1.0`
+
+### Write the image dockerfile and the image deployment
+- Modify `images/Dockerfile-armv6(x86)` which defines how to build images
+- Go to `deployment/imageAPI-armv6 (x86)`
+  * Update `docker-compose.yml` which defines how to run images
+  * Update `temp.env` which defines environment variable used by `docker-compose.yml`
+
+### Valid dockerfile and image deployment as before 
+
+### Travis build
+
+- specify the docker hub account info
+  * `travis login`
+  * `travis enable`
+  * Change `.env` by setting `DOCKER_USER` and `DOCKER_PASS`
+  * `./set_docker_account`
+
+- Set github release api key
+
+  Go to [github and get a token](https://github.com/settings/tokens).
 ```bash
 ./set_release_api_key [token]
 ```
-Modify the indentation like below:
+- Modify the indentation like below:
 ```yaml
 - provider: releases
   prerelease: true
@@ -64,40 +88,10 @@ Modify the indentation like below:
     repo: [OWNER]/[REPO]
     all_branches: true
 ```
+- Test whether .travis.yml is ok
+```bash
+travis lint .travis.yml
+```
 
-### Specify develop local build usage
-
-Till now, you can validate by
-
-* Local build process
-  - Create docker image by `make mk-image ARCH=x86` or `make mk-image ARCH=armv6`
-  - Create gitbook by `make mk-book`
-  - Create deployment by `make mk-deployment VERSION=0.1.0`
-
-* Local clean process
-  - Delete docker image by `make clean-image ARCH=x86` or `make clean-image ARCH=armv6`
-  - Delete gitbook result by `make clean-book`
-  - Delete deployment result by `make clean-deployment VERSION=0.1.0`
-
-### Write the image dockerfile and the image deployment
-
-### Travis build
-
-- specify the docker hub account info
-  * `travis login`
-  * `travis enable`
-  * Change `.env` by setting `DOCKER_USER` and `DOCKER_PASS`
-  * `./set_docker_account`
-
-- specify the github account info
-  gihub account and dockerhub account
-
-- Push code to remote branch develop or master :
-    - Build image
-    - Push the image to docker hub and tag it with branch name
-- Push a tag to remote
-    - Build image
-    - Push the image to docker hub and tag it with the git tag
-    - Build the deployment
-    - Publish the tag to a prerelease and push the deployment to this prerelease
+- Now you can push a branch or tag to check whether travis does its job
 
