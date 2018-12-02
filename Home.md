@@ -93,8 +93,8 @@ deploy:
   file_glob: true
   file: "./*.zip"
   api_key:
-    secure: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-	 on:
+    secure: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  on:
     tags: true
 ```
 - Test whether .travis.yml is ok
