@@ -76,22 +76,31 @@ Till now, you can validate by
 ```
 - Modify the indentation like below:
 ```yaml
+deploy:
+- provider: script
+  script: make pushtohub USER=$DOCKER_USER PASS=$DOCKER_PASS ARCH=$ARCH TAG=$TRAVIS_BRANCH
+  on:
+    all_branches: true
+    condition: "$TRAVIS_BRANCH =~ ^master|develop$"
+- provider: script
+  script: make pushtohub USER=$DOCKER_USER PASS=$DOCKER_PASS ARCH=$ARCH TAG=$TRAVIS_TAG
+  on:
+    tags: true
+    all_branches: true
 - provider: releases
   prerelease: true
   skip_cleanup: true
   file_glob: true
-  api_key:
-    secure: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
   file: "./*.zip"
+  api_key:
+    secure: ELLZ+ViC1ZyqxqUdH150sdlbHHjQZyxDjlCMuTIppN6dim52hK5rjd/pHXzGwDAS9nXTG0Nwa8yTUA7pSXnOEbQOlRQnUMFqTIBkie4dfqPkCXX/VmXMmcWe/92nOzT89CmbUBZRZKtj6FjsQCVdegMSqD5Cj8EewqKwSX3dJBwTJX5IbmAm7A2Bgy8vWUMujo4zVsgLcEGZ++88xLyWZksfkPGmLXLj+rB21L8qdN5u2JtY2skgP5bPA6Ockp5wtg3JRyUjzvVh8VPyhC9YTMQkEd8ReU74Sch+iDbrKhLlwdmgR9iNb5+NEBNDii1Uanepfq9uzuE+F1DC7BQHrTip7WRB0fYwjvqE/ljnit1HvSq/QE+p9k9eNTZlQi4d41aQFK4Z0WI3Gq+aKMAtWlRAisBF0QaVU+tVLMVHiquld6aXAAbNv8OT7n6h9NSV81i5G2jvc9hr+3YqZJIt3fZ2etoEkkO/JQdDvYUZKZ5IeUnE5+GlZyuqvTW10inMijj9tHXW7FMk2v3vXYsvCqi1fFF6UUFYM2DYCd9Sc3kk+alrg/hTbh8ryWg0CAB/BzTEtuOM/Q3iuApxNzYGAi0qJEnR+TOCkcnejRPoFyTTWKQTGiJ0OhlehnwxSARU5ENUPD6PSdhMNu/Dcnw9f6rslCdTXExiGalaOHOZIrA=
   on:
     tags: true
-    repo: [OWNER]/[REPO]
-    all_branches: true
 ```
 - Test whether .travis.yml is ok
 ```bash
 travis lint .travis.yml
 ```
 
-- Now you can push a branch or tag to check whether travis does its job
+- Now you can push a branch or tag to check whether travis does its job as expected
 
